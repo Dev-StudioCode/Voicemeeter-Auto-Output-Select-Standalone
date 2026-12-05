@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Package (${{ matrix.label }})
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - label: x86_64
+            cmake_arch: x64
+          - label: aarch64
+            cmake_arch: ARM64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract version tag
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
+
+      - name: Configure and build
+        run: |
+          cmake -B build -A ${{ matrix.cmake_arch }}
+          cmake --build build --config Release
+
+      - name: Package portable archive
+        shell: pwsh
+        run: |
+          $pkg = "VoicemeeterAutoOutputSelect-$env:VERSION-${{ matrix.label }}-windows"
+          New-Item -ItemType Directory -Force -Path $pkg | Out-Null
+          Copy-Item "build\Release\VoicemeeterAutoOutputSelect.exe" "$pkg\"
+          Copy-Item "LICENSE" "$pkg\"
+          Copy-Item "README.md" "$pkg\"
+          Compress-Archive -Path "$pkg\*" -DestinationPath "$pkg.zip" -Force
+          "ASSET=$pkg.zip" >> $env:GITHUB_ENV
+
+      - name: Upload GitHub Release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.ASSET }}

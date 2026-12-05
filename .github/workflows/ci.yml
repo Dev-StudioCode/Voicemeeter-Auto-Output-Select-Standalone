@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.arch }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            cmake_arch: x64
+            run_tests: true
+          - arch: arm64
+            cmake_arch: ARM64
+            run_tests: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build-${{ matrix.arch }} -A ${{ matrix.cmake_arch }}
+
+      - name: Build Release binaries
+        run: cmake --build build-${{ matrix.arch }} --config Release
+
+      - name: Run unit tests
+        if: matrix.run_tests
+        run: ctest --test-dir build-${{ matrix.arch }} -C Release --output-on-failure
