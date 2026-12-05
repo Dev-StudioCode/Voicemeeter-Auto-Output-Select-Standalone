@@ -4,6 +4,7 @@ project(VoicemeeterAutoOutputSelect VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 add_library(vm_auto_core STATIC
     src/core/logger.cpp
@@ -32,6 +33,7 @@ target_compile_definitions(vm_auto_core PUBLIC
 )
 
 if(MSVC)
+    target_compile_definitions(vm_auto_core PUBLIC _CRT_SECURE_NO_WARNINGS)
     target_compile_options(vm_auto_core PRIVATE /W4 /WX /utf-8)
 else()
     target_compile_options(vm_auto_core PRIVATE -Wall -Wextra -Werror)
