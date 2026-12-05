@@ -1,0 +1,22 @@
+# Build outputs
+build/
+out/
+dist/
+*.exe
+*.dll
+*.o
+*.obj
+*.res
+*.pdb
+*.ilk
+*.zip
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.user
+*.tmp
+*~
