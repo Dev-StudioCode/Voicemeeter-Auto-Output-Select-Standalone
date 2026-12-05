@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="badgeClip">
+      <circle cx="128" cy="128" r="118"/>
+    </clipPath>
+  </defs>
+
+  <!-- Voicemeeter signature split slate / coral background -->
+  <g clip-path="url(#badgeClip)">
+    <rect x="0" y="0" width="256" height="128" fill="#E0432D"/>
+    <rect x="0" y="128" width="256" height="128" fill="#263544"/>
+    <rect x="0" y="125" width="256" height="6" fill="#18222C" opacity="0.55"/>
+  </g>
+
+  <!-- Crisp outer ring -->
+  <circle cx="128" cy="128" r="118" fill="none" stroke="#18222C" stroke-width="6"/>
+
+  <!-- Bold headphone + auto-reconnect glyph for readability down to 16x16 -->
+  <g fill="none" stroke="#F4F7FA" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Headband -->
+    <path d="M 64 132 A 64 64 0 0 1 192 132" stroke-width="20"/>
+  </g>
+  <!-- Earcups -->
+  <rect x="46" y="124" width="32" height="58" rx="14" fill="#F4F7FA"/>
+  <rect x="178" y="124" width="32" height="58" rx="14" fill="#F4F7FA"/>
+
+  <!-- Reconnect sync pulse in center -->
+  <path d="M 102 154 A 28 28 0 0 1 150 138" fill="none" stroke="#38D399" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="158,124 156,148 136,140" fill="#38D399"/>
+  <path d="M 154 166 A 28 28 0 0 1 106 182" fill="none" stroke="#F4F7FA" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="98,196 100,172 120,180" fill="#F4F7FA"/>
+</svg>
