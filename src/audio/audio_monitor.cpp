@@ -3,9 +3,11 @@
 #include "vm_auto/logger.hpp"
 #include "vm_auto/win_utils.hpp"
 
-#include <audiopolicy.h>
-#include <functiondiscoverykeys_devpkey.h>
 #include <mmdeviceapi.h>
+#include <audiopolicy.h>
+#include <initguid.h>
+#include <propkeydef.h>
+#include <functiondiscoverykeys_devpkey.h>
 #include <propsys.h>
 #include <tlhelp32.h>
 
