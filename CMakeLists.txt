@@ -58,7 +58,9 @@ add_executable(VoicemeeterAutoOutputSelect WIN32
 
 target_link_libraries(VoicemeeterAutoOutputSelect PRIVATE vm_auto_core)
 
-if(MINGW)
+if(MSVC)
+    target_link_options(VoicemeeterAutoOutputSelect PRIVATE /MANIFEST:NO)
+elseif(MINGW)
     target_link_options(VoicemeeterAutoOutputSelect PRIVATE -municode -static -mwindows)
 endif()
 
