@@ -1,6 +1,8 @@
 #pragma once
 
 #include <windows.h>
+#include <objbase.h>
+#include <objbase.h>
 
 #include <string>
 #include <string_view>
